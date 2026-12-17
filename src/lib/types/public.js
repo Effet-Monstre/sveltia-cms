@@ -2196,6 +2196,9 @@
  * Each list item can be a field name or a {@link SortableField} object. See the
  * [documentation](https://sveltiacms.app/en/docs/collections/entries/views#sorting) for details.
  * @property {ViewFilter[] | ViewFilters} [view_filters] View filters to be used in the entry list.
+ * @property {boolean} [view_filters_by_field] Effet Monstre fork: whether to show one filter menu
+ * per field, labelled like the field’s table column, in place of the single Filter menu. Only one
+ * filter per field can be applied at a time. Default: `false`. See `docs/fork.md`.
  * @property {ViewGroup[] | ViewGroups} [view_groups] View groups to be used in the entry list.
  * @property {NestedEntryOptions} [nested] Options for a collection with nested entries, which shows
  * the entries in a folder tree and lets the user organize them in subfolders.

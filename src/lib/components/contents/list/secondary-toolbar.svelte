@@ -7,6 +7,7 @@
   import ItemSelector from '$lib/components/common/page-toolbar/item-selector.svelte';
   import SortMenu from '$lib/components/common/page-toolbar/sort-menu.svelte';
   import ViewSwitcher from '$lib/components/common/page-toolbar/view-switcher.svelte';
+  import ColumnFilterMenus from '$lib/components/contents/list/column-filter-menus.svelte';
   import { getAssetFolder } from '$lib/services/assets/folders';
   import { selectedCollection } from '$lib/services/contents/collection';
   import { selectedEntries } from '$lib/services/contents/collection/entries';
@@ -17,6 +18,7 @@
     listedUnpublishedEntries,
     reordering,
   } from '$lib/services/contents/collection/view';
+  import { isFilterSplitEnabled } from '$lib/services/contents/collection/view/column-filters';
   import { viewFilters } from '$lib/services/contents/collection/view/filter';
   import { viewGroups } from '$lib/services/contents/collection/view/group';
   import { currentView, getEntryViewTypes } from '$lib/services/contents/collection/view/settings';
@@ -58,7 +60,16 @@
       {collectionName}
       aria-controls="entry-list"
     />
-    {#if viewFilters.current?.length}
+    <!-- Effet Monstre fork: one filter menu per field, see `docs/fork.md` -->
+    {#if isFilterSplitEnabled(entryCollection)}
+      <ColumnFilterMenus
+        collection={entryCollection}
+        {currentView}
+        filters={viewFilters.current}
+        disabled={!hasMultipleEntries}
+        aria-controls="entry-list"
+      />
+    {:else if viewFilters.current?.length}
       <FilterMenu
         disabled={!hasMultipleEntries}
         {currentView}

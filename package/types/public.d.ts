@@ -3076,6 +3076,12 @@ export type EntryCollectionProps = {
      */
     view_filters?: ViewFilters | ViewFilter[] | undefined;
     /**
+     * Effet Monstre fork: whether to show one filter menu
+     * per field, labelled like the field’s table column, in place of the single Filter menu. Only one
+     * filter per field can be applied at a time. Default: `false`. See `docs/fork.md`.
+     */
+    view_filters_by_field?: boolean | undefined;
+    /**
      * View groups to be used in the entry list.
      */
     view_groups?: ViewGroups | ViewGroup[] | undefined;
